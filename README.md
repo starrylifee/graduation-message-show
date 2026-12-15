@@ -7,20 +7,23 @@
 - 로그인하지 않으면 **체험 모드**: 예시 문구 300개, 이 브라우저에만 저장
 - 선생님 계정으로 로그인하면 **학교 저장소(Firebase)** 에 저장: 어느 컴퓨터에서든 같은 목록
 
-## 처음 한 번 설정 (관리자)
+## 배포 (Vercel)
+
+1. [vercel.com](https://vercel.com)에 GitHub로 로그인 → **Add New > Project** → `graduation-message-show` 가져오기(Import)
+2. Framework Preset은 **Other**, Build Command와 Output Directory는 비워 둔 채 **Deploy**
+3. `https://프로젝트이름.vercel.app` 주소가 생깁니다. 이후 `main`에 올리는 변경은 자동으로 다시 배포됩니다.
+
+여기까지만 하면 **체험 모드**(예시 문구 300개, 브라우저 저장)로 바로 쓸 수 있습니다.
+
+## 로그인·저장 켜기 (Firebase, 처음 한 번)
 
 1. [Firebase 콘솔](https://console.firebase.google.com)에서 프로젝트를 만듭니다.
 2. **Authentication > 로그인 방법**에서 `이메일/비밀번호`를 사용 설정합니다.
 3. **Firestore Database**를 만듭니다(프로덕션 모드).
-4. **프로젝트 설정 > 내 앱 > 웹 앱 추가** 후 나오는 `firebaseConfig` 값을 `firebase-config.js`에 붙여 넣습니다.
-5. 배포합니다.
-   ```bash
-   npm install -g firebase-tools
-   firebase login
-   firebase use --add        # 만든 프로젝트 선택
-   firebase deploy           # 화면(Hosting) + 보안 규칙(Firestore) 함께 배포
-   ```
-   배포가 끝나면 `https://프로젝트ID.web.app` 주소가 나옵니다.
+4. **Firestore > 규칙** 탭에 이 레포의 `firestore.rules` 내용을 붙여 넣고 **게시**합니다.
+5. **프로젝트 설정 > 내 앱 > 웹 앱 추가** 후 나오는 `firebaseConfig` 값을 `firebase-config.js`에 붙여 넣고 `main`에 올립니다. Vercel이 자동으로 다시 배포합니다.
+
+(Firebase 설정값의 apiKey는 공개돼도 되는 값입니다. 데이터 보호는 4번의 보안 규칙이 맡습니다.)
 
 ## 선생님 계정 추가
 
