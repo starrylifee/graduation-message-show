@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>졸업식 상영관 · 노을 진 교실</title>
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gamja+Flower&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Hahmlet:wght@300;400;500&family=Hi+Melody&family=IBM+Plex+Sans+KR:wght@400;500&family=Nanum+Myeongjo:wght@400;700&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@300;400&family=Song+Myung&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="effects.css">
+<link rel="stylesheet" href="studio.css">
+<link rel="preload" href="sunset.png" as="image">
+</head><body>
+<div id="app">
+<header class="top"><h1><svg viewBox="0 0 44 40" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 25H42M7 30H37M14 35H30M10 25a12 12 0 0 1 24 0M22 3v5M7 10l4 4M37 10l-4 4"/></svg>졸업식 상영관</h1>
+<div class="acct"><span id="acst">이 브라우저에만 저장</span><button id="loginbtn">선생님 로그인</button><button id="signup">회원가입</button><button id="account" hidden>내 계정</button></div>
+<button id="start" class="primary"><svg viewBox="0 0 16 16" width="14" fill="currentColor"><path d="M3 1L15 8 3 15Z"/></svg>상영 시작</button></header>
+<main><section class="screen">
+<div class="slate"><span>미리보기</span><span id="pvinfo"></span></div>
+  <div id="pv"><div id="wrap">
+    <div id="stage" data-s="burst">
+      <div id="deco"></div>
+      <canvas id="fx" width="1920" height="1080"></canvas>
+      <div id="layer"></div>
+      <div id="title"><div class="s"></div><div class="t"></div><div class="o"></div><div class="k"></div></div>
+      <div id="veil"></div>
+    </div>
+    <div id="pz">일시정지</div>
+    <div id="hud"><button id="h-pause">일시정지</button><button id="h-next">다음</button><button id="h-fs">전체화면</button><button id="h-stop">끝내기</button><span id="h-cnt"></span></div>
+  </div></div>
+
+<div class="transport">
+<button id="pvre" aria-label="처음부터 재생" title="처음부터 재생"><svg viewBox="0 0 24 24"><path d="M4 9a9 9 0 1 1 0 6M4 3v6h6"/></svg></button>
+<button id="pause" aria-label="일시정지"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg></button>
+<button id="skip" aria-label="다음 문구" title="다음 문구"><svg viewBox="0 0 24 24"><path d="M5 5v14l11-7zM19 5v14"/></svg></button>
+<progress id="progress" aria-label="미리보기 순서" max="1" value="0"></progress><span id="position"></span>
+</div>
+<div class="summary"><button data-open="messages">상영 문구 <b id="count"></b></button><button data-open="settings">예상 시간 <b id="est"></b></button><label class="density">한 화면에 <select data-density aria-label="한 화면에 띄울 문구 수"><option value="2">2개</option><option value="3">3개</option><option value="4">4개</option><option value="5">5개</option></select></label></div>
+<p class="keys">상영 중　<kbd>Space</kbd> 시작 · 일시정지　 <kbd>→</kbd> 다음　 <kbd>F</kbd> 전체화면　 <kbd>Esc</kbd> 종료</p>
+</section>
+<aside><nav aria-label="상영 편집"><button data-open="looks" aria-pressed="true">장면</button><button data-open="messages">문구</button><button data-open="settings">상영 설정</button></nav>
+<section id="looks">
+<div class="mixrow"><label><input type="checkbox" id="mix"> 여러 장면 섞기</label><span><input class="num" id="per" aria-label="장면 변경 간격" type="number" min="1" max="99">개마다 변경</span></div>
+<div id="styles"></div></section>
+<section id="messages" hidden>  <div class="demo" id="demo">
+    <div><b>예시 문구가 들어 있어요</b><span>실제 상영 전에는 예시를 지워 주세요.</span></div>
+    <button class="ghost" id="clrdemo">예시 모두 지우기</button>
+  </div>
+  <h2>문구 넣기</h2>
+  <p class="hint">학생 이름이 든 파일은 올리지 마세요. 한 번에 5MB, 최대 1,000개, 문구당 300자까지 가능해요.</p><div class="ways">
+    <label class="way" for="file"><b>파일로 넣기</b><span>엑셀 · CSV · 텍스트<br>이름 열을 삭제한 파일만 올려 주세요.</span><input type="file" id="file" accept=".xlsx,.xls,.csv,.txt,.tsv" hidden></label>
+    <button class="way" id="tpl"><b>엑셀 양식 받기</b><span>A열에 익명 문구만 넣어 주세요.</span></button>
+  </div>
+  <p class="warning" id="privacyAlert"><strong>학생 이름은 절대 적지 마세요.</strong>본인과 친구 모두 익명으로 작성해 주세요. 학번, 연락처, 학교·학급 등 누구인지 알 수 있는 정보도 빼 주세요.</p>
+  <textarea class="big" id="bulk" aria-label="학생 문구 입력" aria-describedby="privacyAlert" placeholder="이름 없이 한 줄에 한 문구씩 적어 주세요.&#10;&#10;예) 매일 함께 걸어 줘서 고마웠어."></textarea>
+  <div class="addrow">
+    <button class="ghost" id="add">목록에 추가</button>
+  </div>
+  <p class="hint">수정한 문구는 다시 승인해야 해요. 자동 검사로 모든 이름을 찾을 수 없으니 승인 전에 직접 확인해 주세요.</p>
+
+  <h2>문구 목록 <span id="cnt"></span></h2>
+  <div class="bar">
+    <select id="filter" aria-label="보기"><option value="all">전체</option><option value="wait">승인 대기</option><option value="ok">승인됨</option></select>
+    <input aria-label="문구 찾기" id="search" type="search" placeholder="문구 찾기">
+  </div>
+  <div class="bar">
+    <button class="ghost" id="okall">보이는 문구 모두 승인</button>
+    <button class="ghost" id="noall">보이는 문구 승인 취소</button>
+    <button class="ghost warn" id="delwait">대기 문구 삭제</button>
+  </div>
+  <p class="warning">학생 이름 금지 · 익명 문구만 승인해 주세요.</p><ul id="list"></ul>
+
+</section>
+<section id="settings" hidden><label class="density">한 화면에 <select data-density aria-label="한 화면에 띄울 문구 수"><option value="2">2개</option><option value="3">3개</option><option value="4">4개</option><option value="5">5개</option></select></label><p class="note" id="pace"></p><h2>화면 글귀</h2>
+  <div class="fields">
+    <label>시작 화면 위 작은 글<input maxlength="70" id="sub"></label>
+    <label>시작 화면 제목<input maxlength="70" id="title-in"></label>
+    <label>마지막 화면 문구<input maxlength="70" id="end"></label>
+  </div>
+
+  <h2>시간</h2>
+  <div class="timing">
+    <div class="rng"><label for="gap">다음 문구까지 <output id="gapv"></output></label><input type="range" id="gap" min="0.5" max="20" step="0.5"><p>새 문구가 나오는 간격</p></div>
+    <div class="rng"><label for="dur">최소 표시 시간 <output id="durv"></output></label><input type="range" id="dur" min="2" max="20" step="0.5"><p>한 자리씩 교체해요. 글귀 수에 맞춰 최소 표시 시간을 보장해요.</p></div>
+    <div class="fit">
+      <span>예상 상영 시간</span><strong id="est"></strong>
+      <span style="margin-left:auto">총</span><input class="num" aria-label="목표 상영 시간(분)" id="fitmin" type="number" min="1" max="180" value="10"><span>분에</span>
+      <button class="ghost" id="fitbtn">간격 맞추기</button>
+    </div>
+    <div class="togs">
+      <label class="tog"><input type="checkbox" id="shuffle"> 순서 섞기</label>
+      <label class="tog"><input type="checkbox" id="loop"> 끝나면 반복</label>
+      <label class="tog"><input type="checkbox" id="hold"> 제목 화면에서 대기 (Space로 시작)</label>
+      <label class="tog"><input type="checkbox" id="fs"> 시작할 때 전체화면</label>
+    </div>
+  </div>
+  <h2>배경 음악 · 백업</h2>
+  <div class="arow">
+    <label class="ghost" style="display:inline-flex;align-items:center;gap:8px">음악 파일 고르기<input type="file" id="music" accept="audio/*" hidden></label>
+    <span id="mname" class="hint" style="margin:0">선택 안 함</span>
+  </div>
+  <p class="note">음악은 저장되지 않으니 상영 당일 한 번 더 골라 주세요.</p>
+  <div class="arow" style="margin-top:14px">
+    <button class="ghost" id="exp">백업 내보내기</button>
+    <label class="ghost" style="display:inline-flex;align-items:center">백업 파일 불러오기<input type="file" id="imp" accept=".json,application/json" hidden></label>
+    <button class="ghost" id="imptxt">붙여 넣은 백업 적용</button>
+  </div>
+  <textarea aria-label="백업 내용" id="bk" spellcheck="false"></textarea>
+  <p class="note">체험 중에는 이 브라우저에 저장해요. 다른 컴퓨터로 옮길 땐 백업을 내보내세요.</p>
+</section>
+</aside></main>
+</div>
+<div id="toast" role="status"></div>
+<footer><span>졸업식 상영관</span><button data-legal="terms">이용약관</button><button data-legal="privacy">개인정보 처리방침</button><a href="mailto:forinnocen@gmail.com">문의</a></footer>
+<dialog id="login"><form id="loginf">
+<h2 id="loginTitle">선생님 로그인</h2><p class="hint" id="loginhint"></p>
+<label>아이디<input id="lid" required autocomplete="username" maxlength="24" placeholder="영문 소문자, 숫자, 밑줄 4~24자"></label>
+<label>비밀번호<input id="lpw" required type="password" autocomplete="current-password" maxlength="128"></label>
+<fieldset id="joinFields" hidden disabled>
+<label>비밀번호 확인<input type="password" id="repeat" autocomplete="new-password" required minlength="10" placeholder="10자 이상"></label>
+<label><input type="checkbox" required id="termsOk">[필수] 이용약관에 동의해요.</label><button type="button" class="textlink" data-legal="terms">약관 읽기</button>
+<label><input type="checkbox" required id="privacyOk">[필수] 개인정보 수집·이용에 동의해요.</label>
+<p class="hint">로그인과 상영관 저장을 위해 아이디, 인증 정보, 문구, 설정, 저장 시각과 약관 버전을 탈퇴할 때까지 보관해요. 거부하면 체험 모드만 쓸 수 있어요.</p>
+<button type="button" class="textlink" data-legal="privacy">개인정보 처리방침 읽기</button>
+<label><input type="checkbox" required id="anonOk">[필수] 교사로서 학생 이름과 개인정보를 입력하지 않고 상영 전에 문구를 확인할게요.</label>
+</fieldset>
+<p id="lerr" role="alert"></p><div class="lbtn"><button type="button" id="lcancel">취소</button><button id="lgo" class="primary">로그인</button></div>
+</form></dialog>
+<dialog id="manage"><form><h2>내 계정</h2>
+<label>현재 비밀번호<input id="current" type="password" autocomplete="current-password" required></label>
+<label>새 비밀번호<input id="newpw" type="password" autocomplete="new-password" placeholder="10자 이상"></label>
+<button class="primary" type="submit">비밀번호 변경</button>
+<details><summary>회원 탈퇴</summary><label><input id="sure" type="checkbox">계정과 서버에 저장한 모든 문구·설정을 삭제하는 데 동의해요. 복구할 수 없어요.</label><button id="withdraw" type="submit" class="warn">계정과 자료 영구 삭제</button></details>
+<p id="manageError" role="alert"></p><button id="closeManage" type="button">닫기</button></form></dialog>
+<dialog id="legal">
+<article id="terms"><h2>졸업식 상영관 이용약관</h2>
+<p>시행일 2026년 12월 15일</p>
+<h3>이용 대상과 범위</h3><p>이 서비스는 교사가 졸업식에서 익명 축하 문구를 검토하고 상영하는 도구입니다. 학생은 가입하지 않습니다. 교사는 개인 계정을 관리하고 공용 기기에서 사용 후 로그아웃합니다.</p>
+<h3>익명 작성과 상영 책임</h3><p>학생 본인과 다른 사람의 이름, 학번, 연락처, 사진, 개인을 알아볼 수 있는 내용은 입력하거나 업로드하지 마세요. 교사는 상영 전 문구를 직접 확인하고 모욕·차별·사생활 침해·저작권 침해가 있는 내용을 제외해야 합니다. 사용할 권한이 있는 음악과 글만 사용하세요.</p>
+<h3>계정 관리와 종료</h3><p>다른 계정 접근과 무단 수집을 금지합니다. 권리 침해나 서비스 운영 방해가 확인되면 이용을 제한할 수 있습니다. 내 계정에서 탈퇴할 수 있으며, 탈퇴하면 서버 자료를 복구할 수 없습니다. 문의는 아래 이메일로 보내 주세요.</p></article>
+<article id="privacy"><h2>개인정보 처리방침 및 수집·이용 안내</h2><p>시행일 2026년 12월 15일</p>
+<h3>수집 목적과 항목</h3><p>로그인과 본인 자료 동기화를 위해 교사의 별명 아이디, 내부 인증 주소(아이디@school.local), 계정 식별자, 비밀번호 인증 정보, 익명 문구와 승인 상태, 설정, 저장 시각과 약관 버전을 처리합니다. 실제 이메일이나 학생 이름은 요구하지 않습니다. 비밀번호 인증은 Firebase가 담당합니다.</p>
+<h3>보관과 파기</h3><p>계정과 서버 자료는 탈퇴 시까지 보관하며 탈퇴하면 계정과 자료를 삭제합니다. 체험 자료는 이 기기의 사이트 데이터에 남을 수 있어요. 사용 후 브라우저 설정에서 사이트 데이터를 지워 주세요. 내려받은 백업은 직접 삭제해 주세요. 음악 파일은 서버로 보내지 않습니다.</p>
+<h3>위탁과 국외 처리</h3><p>Google Firebase가 가입·인증과 자료 저장을, Vercel이 웹 호스팅을 담당합니다. Firestore 자료는 서울에 저장합니다. 접속 및 가입·로그인 시 암호화된 통신으로 인증 정보와 IP 주소 등 접속 정보가 미국 등 국외에서 처리될 수 있습니다. Firebase 인증 로그의 IP 주소는 몇 주간 보관됩니다. 웹 폰트를 받을 때 Google에도 접속 정보가 전송될 수 있습니다.</p>
+<p><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase 개인정보 보호 안내</a> · <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Vercel 개인정보 보호 안내</a></p>
+<h3>거부와 권리 행사</h3><p>필수 수집에 동의하지 않아도 체험할 수 있지만 가입 및 서버 저장은 제한됩니다. 로그인 후 문구 열람·수정·삭제와 회원 탈퇴가 가능합니다. 처리 정지, 정정, 삭제, 동의 철회 등은 아래로 문의해 주세요. 학생 정보나 비밀번호를 보내지 마세요.</p></article>
+<p>졸업식 상영관 운영 문의 · <a href="mailto:forinnocen@gmail.com">forinnocen@gmail.com</a></p>
+<form method="dialog"><button>닫기</button></form></dialog>
+<script src="firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="studio.js"></script></body></html>

@@ -1,13 +1,11 @@
-// Firebase 콘솔 > 프로젝트 설정 > 내 앱(웹)의 firebaseConfig 값을 붙여 넣으세요.
-// 비워 두면(null) 로그인 없이 체험 모드로만 동작합니다.
-window.FB_CONFIG = null;
-/* 예)
 window.FB_CONFIG = {
-  apiKey: "AIza...",
-  authDomain: "my-school-grad.firebaseapp.com",
-  projectId: "my-school-grad",
-  appId: "1:123:web:abc"
+  "projectId": "grad-show-2026-starry",
+  "appId": "1:1084796975513:web:67b905a8131f8d60083b08",
+  "storageBucket": "grad-show-2026-starry.firebasestorage.app",
+  "apiKey": "AIzaSyC8JbQcBTEnyAxmlaobdJJlhR0gzTE1c9k",
+  "authDomain": "grad-show-2026-starry.firebaseapp.com",
+  "messagingSenderId": "1084796975513",
+  "projectNumber": "1084796975513",
+  "version": "2"
 };
-*/
-// 아이디 뒤에 붙는 가상 도메인. 아이디 'kim' → kim@school.local 로 로그인합니다.
-window.FB_ID_DOMAIN = "school.local";
+window.FB_ID_DOMAIN="school.local";

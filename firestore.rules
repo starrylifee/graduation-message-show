@@ -1,17 +1,20 @@
 rules_version = '2';
 service cloud.firestore {
-  match /databases/{database}/documents {
-    // teachers 컬렉션에 이메일(예: kim@school.local)을 문서 ID로 등록한 계정만 읽고 쓸 수 있습니다.
-    function isTeacher() {
-      return request.auth != null
-        && exists(/databases/$(database)/documents/teachers/$(request.auth.token.email));
-    }
-    match /shows/{showId} {
-      allow read, write: if isTeacher();
-    }
-    match /teachers/{email} {
-      allow read: if request.auth != null && request.auth.token.email == email;
-      allow write: if false;
-    }
-  }
+ match /databases/{database}/documents {
+   function own(uid) {
+     return request.auth != null && request.auth.uid == uid
+       && request.auth.token.firebase.sign_in_provider == 'password'
+       && request.auth.token.email.matches('[a-z0-9_]{4,24}@school[.]local');
+   }
+   match /shows/{uid} {
+     allow get, delete: if own(uid);
+     allow create, update: if own(uid)
+       && request.resource.data.keys().hasOnly(['set','msgs','updatedAt','policy'])
+       && request.resource.data.policy == '2026-12-15'
+       && request.resource.data.updatedAt == request.time
+       && request.resource.data.set is map
+       && request.resource.data.msgs is list
+       && request.resource.data.msgs.size() <= 1000;
+   }
+ }
 }

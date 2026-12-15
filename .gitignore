@@ -1,0 +1,9 @@
+dist/
+.vercel/
+.env*
+firebase-debug*.log
+*.xlsx
+*.csv
+*백업*.json
+*로그인*.txt
+*serviceAccount*.json

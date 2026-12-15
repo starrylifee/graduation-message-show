@@ -1,43 +1,21 @@
-# graduation-message-show
+# 졸업식 상영관
 
-졸업식 메시지 상영관
+[상영관 열기](https://graduation-message-show.vercel.app)
 
-선생님이 학생들의 익명 문구를 넣고 승인한 뒤, 10가지 등장 스타일과 시간을 골라 16:9 전체화면으로 상영하는 웹 화면입니다.
+로컬에서는 studio.html을 연다. 원본 index.html은 이전 화면을 비교하기 위해 남겼다. 운영 빌드는 node build.mjs로 dist에 새 화면과 필요한 공개 파일만 복사한다. Vercel 루트와 /studio 모두 같은 화면을 제공한다.
 
-- 로그인하지 않으면 **체험 모드**: 예시 문구 300개, 이 브라우저에만 저장
-- 선생님 계정으로 로그인하면 **학교 저장소(Firebase)** 에 저장: 어느 컴퓨터에서든 같은 목록
+## 사용 순서
 
-## 배포 (Vercel)
+1. 선생님은 별명 아이디와 비밀번호로 가입한다. 실명과 실제 메일 주소를 쓰지 않는다. 비밀번호는 내 계정에서 바꾸며 이메일 복구는 제공하지 않는다. 교사 자격은 자체 확인 방식이다.
+2. 문구 탭에서 예시를 지우고 익명 문구만 입력한다. 파일은 첫 열을 문구로 쓰거나 ‘문구’ 머리글을 지정한다. 이름 열은 미리 삭제한다. 최대 1,000개, 한 문구 300자, 파일 5MB까지 받는다.
+3. 개인정보가 없음을 직접 확인한 뒤 승인한다. 자동 검사는 보조 기능이다. 수정과 백업 복원 후에는 다시 승인한다.
+4. 장면을 선택하고 2~5개씩 나눠 띄운다. 승인 문구가 적으면 그 수만큼 표시한다. 상영 설정에서 제목, 시간, 음악을 조정한다. 음악은 기기에만 남는다.
+5. Space로 시작과 일시정지, 오른쪽 화살표로 다음 문구, F로 전체화면, Esc로 종료한다. 공용 PC 사용 후 로그아웃하고 체험 자료와 내려받은 파일도 지운다.
 
-1. [vercel.com](https://vercel.com)에 GitHub로 로그인 → **Add New > Project** → `graduation-message-show` 가져오기(Import)
-2. Framework Preset은 **Other**, Build Command와 Output Directory는 비워 둔 채 **Deploy**
-3. `https://프로젝트이름.vercel.app` 주소가 생깁니다. 이후 `main`에 올리는 변경은 자동으로 다시 배포됩니다.
+## 운영
 
-여기까지만 하면 **체험 모드**(예시 문구 300개, 브라우저 저장)로 바로 쓸 수 있습니다.
+Firebase 프로젝트 grad-show-2026-starry의 Authentication에서 계정을 관리한다. 아이디는 내부적으로 @school.local 주소가 된다. Firestore는 서울에 있다. shows/{uid}는 같은 인증 UID만 읽고 쓸 수 있고 목록 조회는 허용하지 않는다. 회원 탈퇴는 상영 문서와 인증 계정을 순서대로 삭제한다. 콘솔에서 직접 계정을 삭제할 때는 문서도 별도로 처리한다. 동시 편집은 마지막 저장본을 기준으로 한다.
 
-## 로그인·저장 켜기 (Firebase, 처음 한 번)
+웹 클라이언트 설정은 공개 정보다. 비밀번호, 관리자 키, 개인 문구, 백업 파일은 저장소에 넣지 않는다. 보안 규칙은 firebase deploy --only firestore:rules --project grad-show-2026-starry 로 배포한다. 약관이나 처리방침을 변경하면 버전과 동의 절차도 확인한다.
 
-1. [Firebase 콘솔](https://console.firebase.google.com)에서 프로젝트를 만듭니다.
-2. **Authentication > 로그인 방법**에서 `이메일/비밀번호`를 사용 설정합니다.
-3. **Firestore Database**를 만듭니다(프로덕션 모드).
-4. **Firestore > 규칙** 탭에 이 레포의 `firestore.rules` 내용을 붙여 넣고 **게시**합니다.
-5. **프로젝트 설정 > 내 앱 > 웹 앱 추가** 후 나오는 `firebaseConfig` 값을 `firebase-config.js`에 붙여 넣고 `main`에 올립니다. Vercel이 자동으로 다시 배포합니다.
-
-(Firebase 설정값의 apiKey는 공개돼도 되는 값입니다. 데이터 보호는 4번의 보안 규칙이 맡습니다.)
-
-## 선생님 계정 추가
-
-아이디/비밀번호 로그인은 아이디 뒤에 `@school.local`을 붙인 이메일 계정으로 동작합니다. (`firebase-config.js`의 `FB_ID_DOMAIN`으로 바꿀 수 있습니다.)
-
-1. **Authentication > 사용자 > 사용자 추가**: 이메일 `kim@school.local`, 비밀번호 입력
-2. **Firestore > 데이터**에서 `teachers` 컬렉션을 만들고 문서 ID를 `kim@school.local`로 추가 (필드는 아무거나, 예: `name: 김선생`)
-
-`teachers`에 등록된 계정만 문구를 읽고 쓸 수 있습니다. 누가 몰래 가입해도 명단에 없으면 아무것도 못 봅니다.
-
-선생님은 화면 오른쪽 위 **선생님 로그인**에서 아이디 `kim`과 비밀번호로 들어가면 됩니다.
-
-## 참고
-
-- 여러 선생님이 동시에 고치면 마지막에 저장한 내용이 남습니다. 문구 승인은 한 분이 마무리하는 걸 권합니다.
-- 문구는 학교 전체에서 하나의 목록(`shows/main`)으로 관리됩니다. 문구 수천 개까지 문제없습니다.
-- 엑셀(.xlsx) 읽기는 인터넷에서 SheetJS를 받아 오므로 인터넷 연결이 필요합니다.
+엑셀 파일 처리는 [SheetJS CE 0.20.3](https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js) (Apache-2.0)를 사용한다.
