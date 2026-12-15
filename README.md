@@ -2,7 +2,7 @@
 
 [상영관 열기](https://graduation-message-show.vercel.app)
 
-로컬에서는 studio.html을 연다. 원본 index.html은 이전 화면을 비교하기 위해 남겼다. 운영 빌드는 node build.mjs로 dist에 새 화면과 필요한 공개 파일만 복사한다. Vercel 루트와 /studio 모두 같은 화면을 제공한다.
+로컬에서는 studio.html로 체험한다. 로그인과 가입은 허용된 운영 주소에서 진행한다. 원본 index.html은 이전 화면을 비교하기 위해 남겼다. 운영 빌드는 node build.mjs로 dist에 새 화면과 필요한 공개 파일만 복사한다. Vercel 루트와 /studio 모두 같은 화면을 제공한다.
 
 ## 사용 순서
 
@@ -16,6 +16,6 @@
 
 Firebase 프로젝트 grad-show-2026-starry의 Authentication에서 계정을 관리한다. 아이디는 내부적으로 @school.local 주소가 된다. Firestore는 서울에 있다. shows/{uid}는 같은 인증 UID만 읽고 쓸 수 있고 목록 조회는 허용하지 않는다. 회원 탈퇴는 상영 문서와 인증 계정을 순서대로 삭제한다. 콘솔에서 직접 계정을 삭제할 때는 문서도 별도로 처리한다. 동시 편집은 마지막 저장본을 기준으로 한다.
 
-웹 클라이언트 설정은 공개 정보다. 비밀번호, 관리자 키, 개인 문구, 백업 파일은 저장소에 넣지 않는다. 보안 규칙은 firebase deploy --only firestore:rules --project grad-show-2026-starry 로 배포한다. 약관이나 처리방침을 변경하면 버전과 동의 절차도 확인한다.
+Firebase 웹 설정은 브라우저에 전달된다. 빌드 시 FIREBASE_WEB_API_KEY 환경변수 또는 전용 Firebase Hosting의 client.json에서 공개 웹 키만 가져온다. 키 값은 Git에 넣지 않는다. 도메인 제한 때문에 운영 페이지의 리퍼러 정책을 유지한다. 비밀번호, 관리자 키, 개인 문구, 백업 파일은 저장소에 넣지 않는다. 보안 규칙은 firebase deploy --only firestore:rules --project grad-show-2026-starry 로 배포한다. 약관이나 처리방침을 변경하면 버전과 동의 절차도 확인한다.
 
 엑셀 파일 처리는 [SheetJS CE 0.20.3](https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js) (Apache-2.0)를 사용한다.

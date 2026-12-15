@@ -642,6 +642,7 @@ function onUser(u){
  },()=>{if(epoch!==cloud.epoch)return;$('main').inert=false;cloud.doc=null;st('연결 실패 · 다시 로그인하세요')});
 }
 function openLogin(join){
+ if(!FBC){window.open('https://graduation-message-show.vercel.app/','_blank','noopener,noreferrer');return}
  joining=join;form.reset();$('#lerr').textContent='';
  $('#loginTitle').textContent=join?'선생님 회원가입':'선생님 로그인';
  $('#lgo').textContent=join?'가입하기':'로그인';
@@ -700,7 +701,7 @@ $('#closeManage').onclick=()=>$('#manage').close();
 document.querySelectorAll('[data-legal]').forEach(b=>b.onclick=()=>{
  $('#terms').hidden=b.dataset.legal!=='terms';$('#privacy').hidden=b.dataset.legal!=='privacy';$('#legal').showModal();$('#legal').scrollTop=0;
 });
-boot().catch(()=>st('체험 모드 · 로그인 연결 확인 필요'));
+if(FBC)boot().catch(()=>st('체험 모드 · 로그인 연결 확인 필요'));else st('로컬 체험 · 로그인은 운영 사이트에서');
 }
 
 function resetControls(){
