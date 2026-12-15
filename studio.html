@@ -4,6 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>졸업식 상영관 · 노을 진 교실</title>
+<meta name="description" content="졸업을 축하하는 익명 문구를 모아 큰 화면에 함께 띄워요.">
+<meta property="og:title" content="졸업식 상영관">
+<meta property="og:site_name" content="앱뜰">
+<meta property="og:description" content="감사와 응원의 글을 모아 11가지 장면으로 상영해요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://graduation-message-show.vercel.app/">
+<meta property="og:image" content="https://graduation-message-show.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="노을 진 교실에 졸업을 축하하는 글귀가 떠 있는 졸업식 상영관">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://graduation-message-show.vercel.app/og.png">
+<link rel="icon" href="favicon.ico">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,7 +67,7 @@
     <label class="way" for="file"><b>파일로 넣기</b><span>엑셀 · CSV · 텍스트<br>이름 열을 삭제한 파일만 올려 주세요.</span><input type="file" id="file" accept=".xlsx,.xls,.csv,.txt,.tsv" hidden></label>
     <button class="way" id="tpl"><b>엑셀 양식 받기</b><span>A열에 익명 문구만 넣어 주세요.</span></button>
   </div>
-  <p class="warning" id="privacyAlert"><strong>학생 이름은 절대 적지 마세요.</strong>본인과 친구 모두 익명으로 작성해 주세요. 학번, 연락처, 학교·학급 등 누구인지 알 수 있는 정보도 빼 주세요.</p>
+  <p class="warning" id="privacyAlert"><strong>학생 이름 금지 · 누군지 알 수 없는 글만 올려 주세요.</strong>이름을 빼도 누군지 짐작할 수 있다면 올리지 마세요. 반, 번호, 별명, 연락처, 특정 사건 등 알아볼 단서를 모두 빼 주세요.</p>
   <textarea class="big" id="bulk" aria-label="학생 문구 입력" aria-describedby="privacyAlert" placeholder="이름 없이 한 줄에 한 문구씩 적어 주세요.&#10;&#10;예) 매일 함께 걸어 줘서 고마웠어."></textarea>
   <div class="addrow">
     <button class="ghost" id="add">목록에 추가</button>
@@ -95,7 +110,7 @@
       <label class="tog"><input type="checkbox" id="fs"> 시작할 때 전체화면</label>
     </div>
   </div>
-  <h2>배경 음악 · 백업</h2>
+  <h2>배경 음악 · 백업</h2><p class="hint">공용 PC에서는 사용 후 내려받은 백업 파일을 삭제하세요.</p><button id="clearLocal">이 기기의 체험 자료 지우기</button>
   <div class="arow">
     <label class="ghost" style="display:inline-flex;align-items:center;gap:8px">음악 파일 고르기<input type="file" id="music" accept="audio/*" hidden></label>
     <span id="mname" class="hint" style="margin:0">선택 안 함</span>
@@ -112,35 +127,35 @@
 </aside></main>
 </div>
 <div id="toast" role="status"></div>
-<footer><span>졸업식 상영관</span><button data-legal="terms">이용약관</button><button data-legal="privacy">개인정보 처리방침</button><a href="mailto:forinnocen@gmail.com">문의</a></footer>
+<footer><span><a href="https://apptteul.vercel.app/" target="_blank" rel="noopener noreferrer">앱뜰</a>의 교육용 앱</span><button data-legal="terms">이용약관</button><button data-legal="privacy">개인정보 처리방침</button><a href="mailto:forinnocen@gmail.com">문의</a><span class="credit">서울신답초등학교 정용석</span></footer>
 <dialog id="login"><form id="loginf">
 <h2 id="loginTitle">선생님 로그인</h2><p class="hint" id="loginhint"></p>
 <label>아이디<input id="lid" required autocomplete="username" maxlength="24" placeholder="영문 소문자, 숫자, 밑줄 4~24자"></label>
 <label>비밀번호<input id="lpw" required type="password" autocomplete="current-password" maxlength="128"></label>
 <fieldset id="joinFields" hidden disabled>
-<label>비밀번호 확인<input type="password" id="repeat" autocomplete="new-password" required minlength="10" placeholder="10자 이상"></label>
+<label>비밀번호 확인<input type="password" id="repeat" autocomplete="new-password" required minlength="9" placeholder="9자 이상"></label>
 <label><input type="checkbox" required id="termsOk">[필수] 이용약관에 동의해요.</label><button type="button" class="textlink" data-legal="terms">약관 읽기</button>
 <label><input type="checkbox" required id="privacyOk">[필수] 개인정보 수집·이용에 동의해요.</label>
 <p class="hint">로그인과 상영관 저장을 위해 아이디, 인증 정보, 문구, 설정, 저장 시각과 약관 버전을 탈퇴할 때까지 보관해요. 거부하면 체험 모드만 쓸 수 있어요.</p>
 <button type="button" class="textlink" data-legal="privacy">개인정보 처리방침 읽기</button>
-<label><input type="checkbox" required id="anonOk">[필수] 교사로서 학생 이름과 개인정보를 입력하지 않고 상영 전에 문구를 확인할게요.</label>
+<label><input type="checkbox" required id="anonOk">[필수] 이름이 없어도 누군지 알 수 있는 글은 올리지 않겠습니다. 작성자와 글에 등장하는 사람 모두 알아볼 수 없도록 상영 전에 확인하겠습니다.</label>
 </fieldset>
 <p id="lerr" role="alert"></p><div class="lbtn"><button type="button" id="lcancel">취소</button><button id="lgo" class="primary">로그인</button></div>
 </form></dialog>
 <dialog id="manage"><form><h2>내 계정</h2>
 <label>현재 비밀번호<input id="current" type="password" autocomplete="current-password" required></label>
-<label>새 비밀번호<input id="newpw" type="password" autocomplete="new-password" placeholder="10자 이상"></label>
+<label>새 비밀번호<input id="newpw" type="password" autocomplete="new-password" placeholder="9자 이상"></label>
 <button class="primary" type="submit">비밀번호 변경</button>
 <details><summary>회원 탈퇴</summary><label><input id="sure" type="checkbox">계정과 서버에 저장한 모든 문구·설정을 삭제하는 데 동의해요. 복구할 수 없어요.</label><button id="withdraw" type="submit" class="warn">계정과 자료 영구 삭제</button></details>
 <p id="manageError" role="alert"></p><button id="closeManage" type="button">닫기</button></form></dialog>
 <dialog id="legal">
 <article id="terms"><h2>졸업식 상영관 이용약관</h2>
 <p>시행일 2026년 12월 15일</p>
-<h3>이용 대상과 범위</h3><p>이 서비스는 교사가 졸업식에서 익명 축하 문구를 검토하고 상영하는 도구입니다. 학생은 가입하지 않습니다. 교사는 개인 계정을 관리하고 공용 기기에서 사용 후 로그아웃합니다.</p>
-<h3>익명 작성과 상영 책임</h3><p>학생 본인과 다른 사람의 이름, 학번, 연락처, 사진, 개인을 알아볼 수 있는 내용은 입력하거나 업로드하지 마세요. 교사는 상영 전 문구를 직접 확인하고 모욕·차별·사생활 침해·저작권 침해가 있는 내용을 제외해야 합니다. 사용할 권한이 있는 음악과 글만 사용하세요.</p>
+<p>이 상영관에 별도로 정한 사항은 아래 보충 조항을 우선 적용하고, 그 밖의 사항은 <a href="https://apptteul.vercel.app/terms" target="_blank" rel="noopener noreferrer">앱뜰 공통 이용약관</a>을 적용합니다.</p><h3>이용 대상과 범위</h3><p>이 서비스는 교사가 졸업식에서 익명 축하 문구를 검토하고 상영하는 도구입니다. 학생은 가입하지 않습니다. 교사는 개인 계정을 관리하고 공용 기기에서 사용 후 로그아웃합니다.</p>
+<h3>익명 작성과 상영 책임</h3><p class="warning"><strong>읽는 사람이 누구인지 짐작할 수 없는 글만 올려 주세요.</strong>이름을 지웠더라도 반·번호·별명·역할이나 특정 사건을 함께 보면 작성자나 대상자를 알아볼 수 있습니다. 이런 단서가 남은 글은 입력·업로드·승인·상영할 수 없습니다.</p><p>학생 본인과 다른 사람의 이름, 학번, 연락처, 사진, 개인을 알아볼 수 있는 내용은 입력하거나 업로드하지 마세요. 교사는 상영 전 문구를 직접 확인하고 모욕·차별·사생활 침해·저작권 침해가 있는 내용을 제외해야 합니다. 사용할 권한이 있는 음악과 글만 사용하세요.</p>
 <h3>계정 관리와 종료</h3><p>다른 계정 접근과 무단 수집을 금지합니다. 권리 침해나 서비스 운영 방해가 확인되면 이용을 제한할 수 있습니다. 내 계정에서 탈퇴할 수 있으며, 탈퇴하면 서버 자료를 복구할 수 없습니다. 문의는 아래 이메일로 보내 주세요.</p></article>
 <article id="privacy"><h2>개인정보 처리방침 및 수집·이용 안내</h2><p>시행일 2026년 12월 15일</p>
-<h3>수집 목적과 항목</h3><p>로그인과 본인 자료 동기화를 위해 교사의 별명 아이디, 내부 인증 주소(아이디@school.local), 계정 식별자, 비밀번호 인증 정보, 익명 문구와 승인 상태, 설정, 저장 시각과 약관 버전을 처리합니다. 실제 이메일이나 학생 이름은 요구하지 않습니다. 비밀번호 인증은 Firebase가 담당합니다.</p>
+<h3>수집 목적과 항목</h3><p>로그인과 본인 자료 동기화를 위해 교사의 별명 아이디, 내부 인증 주소(아이디@school.local), 계정 식별자, 비밀번호 인증 정보, 익명 문구와 승인 상태, 설정, 저장 시각과 약관 버전을 처리합니다. 실제 이메일이나 학생 이름은 요구하지 않습니다. 이름을 지워도 누구인지 알아볼 수 있는 글은 올리지 마세요. 비밀번호 인증은 Firebase가 담당합니다.</p>
 <h3>보관과 파기</h3><p>계정과 서버 자료는 탈퇴 시까지 보관하며 탈퇴하면 계정과 자료를 삭제합니다. 체험 자료는 이 기기의 사이트 데이터에 남을 수 있어요. 사용 후 브라우저 설정에서 사이트 데이터를 지워 주세요. 내려받은 백업은 직접 삭제해 주세요. 음악 파일은 서버로 보내지 않습니다.</p>
 <h3>위탁과 국외 처리</h3><p>Google Firebase가 가입·인증과 자료 저장을, Vercel이 웹 호스팅을 담당합니다. Firestore 자료는 서울에 저장합니다. 접속 및 가입·로그인 시 암호화된 통신으로 인증 정보와 IP 주소 등 접속 정보가 미국 등 국외에서 처리될 수 있습니다. Firebase 인증 로그의 IP 주소는 몇 주간 보관됩니다. 웹 폰트를 받을 때 Google에도 접속 정보가 전송될 수 있습니다.</p>
 <p><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase 개인정보 보호 안내</a> · <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Vercel 개인정보 보호 안내</a></p>

@@ -6,13 +6,27 @@ service cloud.firestore {
        && request.auth.token.firebase.sign_in_provider == 'password'
        && request.auth.token.email.matches('[a-z0-9_]{4,24}@school[.]local');
    }
+   function validSettings(s) {
+     return s is map
+       && s.keys().hasOnly(['title','sub','end','density','styles','mix','per','gap','dur','shuffle','loop','v','hold','fs'])
+       && s.title is string && s.title.size() <= 100
+       && s.sub is string && s.sub.size() <= 100
+       && s.end is string && s.end.size() <= 100
+       && s.density in [2,3,4,5]
+       && s.styles is list && s.styles.size() > 0 && s.styles.size() <= 11
+       && s.styles.hasOnly(['sunset','burst','balloon','chat','spot','chalk','postit','plane','star','credits','letter'])
+       && s.mix is bool && s.shuffle is bool && s.loop is bool && s.hold is bool && s.fs is bool
+       && s.per is int && s.per >= 1 && s.per <= 99
+       && s.gap is number && s.gap >= 0.5 && s.gap <= 20
+       && s.dur is number && s.dur >= 2 && s.dur <= 20;
+   }
    match /shows/{uid} {
      allow get, delete: if own(uid);
      allow create, update: if own(uid)
        && request.resource.data.keys().hasOnly(['set','msgs','updatedAt','policy'])
        && request.resource.data.policy == '2026-12-15'
        && request.resource.data.updatedAt == request.time
-       && request.resource.data.set is map
+       && validSettings(request.resource.data['set'])
        && request.resource.data.msgs is list
        && request.resource.data.msgs.size() <= 1000;
    }
