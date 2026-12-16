@@ -170,3 +170,8 @@ footer .credit{position:absolute;right:3.2vw;color:var(--muted);white-space:nowr
 @media(max-width:900px){footer .credit{position:static;flex-basis:100%;text-align:right;padding:4px 1vw}}
 
 :fullscreen footer{display:none}
+
+#acst.warn,#retrySave{color:#ffb88d}
+#list .chk span{white-space:nowrap}
+#okall:disabled,#start:disabled,#list input:disabled{opacity:.55;cursor:wait}
+#saveNotice[hidden],#retrySave[hidden]{display:none}
